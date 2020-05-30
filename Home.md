@@ -20,9 +20,8 @@ Edit **ktriac.h**, and modify the GPIO pins according to your setting:
 
 you need linux-headers & build-essentials
 then run:
-**make**
-**sudo insmod ktriac.ko**
-
+* make
+* sudo insmod ktriac.ko
 
 
 **2, Once module loaded:**
