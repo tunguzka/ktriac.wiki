@@ -6,7 +6,7 @@
 
 **PRE-INSTALLATION:**
 
-Edit ktriac.h, and modify the GPIO pins according to your setting:
+Edit **ktriac.h**, and modify the GPIO pins according to your setting:
 
     GPIO_ACFREQ - the zerocross detection input circuit GPIO pin
 
@@ -20,8 +20,8 @@ Edit ktriac.h, and modify the GPIO pins according to your setting:
 
 you need linux-headers & build-essentials
 then run:
-make
-sudo insmod ktriac.ko
+**make**
+**sudo insmod ktriac.ko**
 
 
 
