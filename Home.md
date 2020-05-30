@@ -4,20 +4,27 @@
 ***************************************
 
 
-0, PRE-INSTALLATION:
-Edit ktriac.c, and modify the GPIO-pins for your needs:
-    GPIO_ACFREQ - the zerocross circuit GPIO pin
-    GPIO_TRIAC - the output circuit pin that turns the TRIAC on
+**PRE-INSTALLATION:**
+
+Edit ktriac.h, and modify the GPIO pins according to your setting:
+    GPIO_ACFREQ - the zerocross detection input circuit GPIO pin
+    GPIO_TRIAC - the output circuit pin that controls the TRIAC
     AC_DEFAULT_FREQ - AC frequency default is 50Hz
 
-1, INSTALLATION:
-you need linux-headers & build-essentials
-then:
-make
-sudo insmode ktriac.ko
 
-2, Once module loaded:
-You can handle with it on sysfs, read and write the /sys/ktriac/ktriac file.
+
+**1, INSTALLATION:**
+
+you need linux-headers & build-essentials
+then run:
+make
+sudo insmod ktriac.ko
+
+
+
+**2, Once module loaded:**
+
+You can control it on sysfs, read and write the /sys/ktriac/ktriac file.
     
     POWER SETTINGS:
             1,  You can operate in percent mode, that means the X% of the current in a half phase will be turned on.
@@ -29,9 +36,9 @@ You can handle with it on sysfs, read and write the /sys/ktriac/ktriac file.
             2,  You can control the TRIAC specifying the attack angle in deg. Sysfs interface accepts -1-180 degree, where -1 & 180 turns off, 0 is the full power.
             
                 echo 90d > /sys/ktriac/ktriac
-                    -> sets the triac attack angle to 90 deg, witch corresponds to the 50% of the power.
+                    -> sets the TRIAC attack angle to 90 deg, witch corresponds to the 50% of the power.
                     
-            3, To operate in PWM mode you need to set the mark:space relation. For mark * half phase tunrs on the TRIAC and space * half phase turns off. 
+            3, To operate in PWM mode set the mark:space relation. For mark * half phase gets the TRIAC on and space * half phase off. 
                 
                 echo 1:3 > /sys/ktriac/ktriac
                     -> 10ms on, after it 30 ms off.
