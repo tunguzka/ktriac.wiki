@@ -7,8 +7,11 @@
 **PRE-INSTALLATION:**
 
 Edit ktriac.h, and modify the GPIO pins according to your setting:
+
     GPIO_ACFREQ - the zerocross detection input circuit GPIO pin
+
     GPIO_TRIAC - the output circuit pin that controls the TRIAC
+
     AC_DEFAULT_FREQ - AC frequency default is 50Hz
 
 
